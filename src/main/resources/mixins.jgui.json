@@ -11,17 +11,21 @@
     "Mixin_PassEventsExt",
     //#if MC>=11400
     //#if MC>=11400
+    //#if NEOFORGE<=0
     "Mixin_RenderHudCallback",
-    "MixinGameRenderer",
-    "MixinScreen",
     "MixinMouseListener",
     "MixinKeyboardListener",
+    //#endif
+    "MixinGameRenderer",
+    "MixinScreen",
     // Note: MixinMinecraft actually belongs one line down in the 1.13 part but see its source file for why it isn't
     "MixinMinecraft"
     //#endif
     //#endif
   ],
   "compatibilityLevel": "JAVA_8",
-  "minVersion": "0.6.11",
-  "refmap": "mixins.jgui.refmap.json"
+  "minVersion": "0.6.11"
+  //#if NEOFORGE<=0
+  , "refmap": "mixins.jgui.refmap.json"
+  //#endif
 }
