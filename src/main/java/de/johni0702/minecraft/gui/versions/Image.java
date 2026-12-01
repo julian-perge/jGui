@@ -24,7 +24,7 @@ public class Image implements AutoCloseable {
 
     public Image(int width, int height) {
         this(
-                //#if FABRIC>=1
+                //#if FABRIC>=1 || NEOFORGE>=1
                 new NativeImage(NativeImage.Format.ABGR, width, height, true)
                 //#else
                 //$$ new NativeImage(NativeImage.PixelFormat.RGBA, width, height, true)

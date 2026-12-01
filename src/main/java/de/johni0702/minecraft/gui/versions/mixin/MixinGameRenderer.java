@@ -1,4 +1,4 @@
-//#if FABRIC>=1
+//#if FABRIC>=1 || NEOFORGE>=1
 package de.johni0702.minecraft.gui.versions.mixin;
 
 import de.johni0702.minecraft.gui.versions.callbacks.PostRenderScreenCallback;
@@ -39,7 +39,10 @@ public class MixinGameRenderer {
     private static final String EXTRACT_GUI = "render";
     //#endif
 
-    //#if MC>=12000
+    //#if NEOFORGE>=1
+    //$$ // NeoForge calls this method where vanilla calls renderWithTooltip.
+    //$$ private static final String RENDER = "Lnet/neoforged/neoforge/client/ClientHooks;drawScreen(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/gui/GuiGraphics;IIF)V";
+    //#elseif MC>=12000
     //$$ private static final String RENDER = "Lnet/minecraft/client/gui/screen/Screen;renderWithTooltip(Lnet/minecraft/client/gui/DrawContext;IIF)V";
     //#elseif MC>=11903
     //$$ private static final String RENDER = "Lnet/minecraft/client/gui/screen/Screen;renderWithTooltip(Lnet/minecraft/client/util/math/MatrixStack;IIF)V";

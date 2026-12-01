@@ -11,7 +11,8 @@ loom {
     noRunConfigs()
 }
 
-if (!platform.isUnobfuscated) {
+// NeoForge uses Mojang names at runtime, so its mixins need no refmap.
+if (!platform.isUnobfuscated && !platform.isNeoForge) {
     loom.mixin.useLegacyMixinAp = true
     loom.mixin.defaultRefmapName.set("mixins.jgui.refmap.json")
 }
@@ -31,13 +32,16 @@ repositories {
 dependencies {
     api("com.github.ReplayMod:lwjgl-utils:27dcd66")
 
-    if (!platform.isFabric) {
+    if (platform.isForge) {
         // Mixin 0.8 is no longer compatible with MC 1.11.2 or older
         val mixinVersion = if (platform.mcVersion >= 11200) "0.8.2" else "0.7.11-SNAPSHOT"
         compileOnly("org.spongepowered:mixin:$mixinVersion")
     }
 
-    if (platform.mcVersion >= 11604) {
+    if (platform.isNeoForge) {
+        // NeoForge ships MixinExtras itself.
+        compileOnly("com.github.LlamaLad7:MixinExtras:0.1.1")
+    } else if (platform.mcVersion >= 11604) {
         implementation(annotationProcessor("com.github.LlamaLad7:MixinExtras:0.1.1")!!)
     }
 }

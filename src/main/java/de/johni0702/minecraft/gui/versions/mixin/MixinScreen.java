@@ -1,4 +1,4 @@
-//#if FABRIC>=1
+//#if FABRIC>=1 || NEOFORGE>=1
 package de.johni0702.minecraft.gui.versions.mixin;
 
 import de.johni0702.minecraft.gui.versions.callbacks.InitScreenCallback;

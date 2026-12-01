@@ -17,7 +17,7 @@ import net.minecraft.text.LiteralText;
 //#else
 //#endif
 
-//#if FABRIC>=1
+//#if FABRIC>=1 || NEOFORGE>=1
 //#else
 //$$ import net.minecraftforge.client.event.GuiScreenEvent;
 //$$ import net.minecraftforge.client.event.RenderGameOverlayEvent;
@@ -173,7 +173,7 @@ public class MCVer {
         return getMinecraft().textRenderer;
     }
 
-    //#if FABRIC<=0
+    //#if FABRIC<=0 && NEOFORGE<=0
     //$$ public static RenderGameOverlayEvent.ElementType getType(RenderGameOverlayEvent event) {
         //#if MC>=10904
         //$$ return event.getType();

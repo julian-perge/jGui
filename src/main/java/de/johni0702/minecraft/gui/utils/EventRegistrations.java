@@ -9,11 +9,19 @@ package de.johni0702.minecraft.gui.utils;
 //$$ import net.minecraftforge.fml.common.FMLCommonHandler;
 //#endif
 
+//#if NEOFORGE>=1
+//$$ import de.johni0702.minecraft.gui.versions.forge.EventsAdapter;
+//#endif
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class EventRegistrations {
     //#if MC<=11302
+    //$$ static { new EventsAdapter().register(); }
+    //#endif
+
+    //#if NEOFORGE>=1
     //$$ static { new EventsAdapter().register(); }
     //#endif
 

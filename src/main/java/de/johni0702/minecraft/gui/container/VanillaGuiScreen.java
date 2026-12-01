@@ -24,7 +24,7 @@ import de.johni0702.minecraft.gui.versions.callbacks.PreTickCallback;
 import net.minecraft.client.util.math.MatrixStack;
 //#endif
 
-//#if FABRIC>=1
+//#if FABRIC>=1 || NEOFORGE>=1
 import de.johni0702.minecraft.gui.versions.callbacks.KeyboardCallback;
 import de.johni0702.minecraft.gui.versions.callbacks.MouseCallback;
 //#elseif MC<=11202
@@ -198,7 +198,7 @@ public class VanillaGuiScreen extends GuiScreen implements Draggable, KeyHandler
     //$$ public
     //#endif
     class EventHandler extends EventRegistrations
-        //#if FABRIC>=1
+        //#if FABRIC>=1 || NEOFORGE>=1
         implements KeyboardCallback, MouseCallback
         //#endif
     {
@@ -251,7 +251,7 @@ public class VanillaGuiScreen extends GuiScreen implements Draggable, KeyHandler
             //#endif
         }
 
-        //#if FABRIC>=1
+        //#if FABRIC>=1 || NEOFORGE>=1
         { on(MouseCallback.EVENT, this); }
 
         @Override
