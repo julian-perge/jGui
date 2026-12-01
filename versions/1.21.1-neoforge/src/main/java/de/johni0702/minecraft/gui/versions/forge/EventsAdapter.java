@@ -6,6 +6,7 @@ import de.johni0702.minecraft.gui.function.KeyInput;
 import de.johni0702.minecraft.gui.versions.callbacks.KeyboardCallback;
 import de.johni0702.minecraft.gui.versions.callbacks.MouseCallback;
 import de.johni0702.minecraft.gui.versions.callbacks.RenderHudCallback;
+import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -21,10 +22,11 @@ public class EventsAdapter {
         NeoForge.EVENT_BUS.register(this);
     }
 
-    // The Fabric mixin also calls the callback directly before the debug overlay.
+    // The Fabric mixin also calls the callback directly before the debug overlay. That code does not run while the
+    // HUD is hidden with F1, but NeoForge posts this event for a hidden layer too.
     @SubscribeEvent
     public void renderHud(RenderGuiLayerEvent.Pre event) {
-        if (VanillaGuiLayers.DEBUG_OVERLAY.equals(event.getName())) {
+        if (VanillaGuiLayers.DEBUG_OVERLAY.equals(event.getName()) && !Minecraft.getInstance().options.hideGui) {
             float partialTicks = event.getPartialTick().getGameTimeDeltaPartialTick(true);
             RenderHudCallback.EVENT.invoker().renderHud(event.getGuiGraphics(), partialTicks);
         }
